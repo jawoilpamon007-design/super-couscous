@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>กุ้งแม่น้ำย่าง Tycoon</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pn:#fffaf0;--tx:#4a2c12;--ln:#f1d9b5;--cd:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--pn:#2b1f16;--tx:#fbe9d2;--ln:#4a3524;--cd:#3a2b20}}
+:root[data-theme="dark"]{--pn:#2b1f16;--tx:#fbe9d2;--ln:#4a3524;--cd:#3a2b20}
+html,body{height:100%;margin:0;background:#8fd16a;overflow:hidden;font-family:'Mali','Sarabun',system-ui,sans-serif;color:var(--tx);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#app{position:absolute;inset:0}#cw{position:absolute;inset:0 0 58px 0}canvas{display:block}
+#hud{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:6px;align-items:center;z-index:5}
+.pill{background:#fffc;border:2px solid #fff;border-radius:20px;padding:4px 12px;font-weight:700;color:#4a2c12;box-shadow:0 3px 0 #0002;font-size:16px}#mo{flex:1}
+.ib,.bt,.tb{font:inherit;border:0;cursor:pointer;position:relative;overflow:hidden;transition:transform .1s}
+.ib{width:42px;height:42px;border-radius:50%;background:#fff;font-size:22px;box-shadow:0 3px 0 #0003}
+.ib:active,.bt:active,.tb:active{transform:scale(.9)}
+#al{position:absolute;top:56px;left:50%;transform:translateX(-50%);background:#ff5d5dee;color:#fff;font-size:13px;padding:3px 12px;border-radius:14px;z-index:5;white-space:nowrap;display:none;animation:pl 1s infinite alternate}
+@keyframes pl{to{transform:translateX(-50%) scale(1.06)}}
+#bro{position:absolute;right:10px;top:110px;z-index:5;width:50px;height:50px;font-size:26px;border-radius:50%;border:3px solid #fff;background:#ffb84d;box-shadow:0 4px 0 #0003;animation:pl 1s infinite alternate}
+#sheet{position:absolute;left:0;right:0;bottom:58px;max-height:52%;overflow:auto;background:var(--pn);border-radius:22px 22px 0 0;box-shadow:0 -4px 18px #0004;transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);z-index:6;padding:12px 12px 8px}
+#sheet.open{transform:none}
+#tabs{position:absolute;left:0;right:0;bottom:0;height:58px;display:flex;background:linear-gradient(#ffb84d,#ff8a1f);z-index:7;box-shadow:0 -3px 0 #0002}
+.tb{flex:1;background:none;color:#fff;font-size:12px;font-weight:700}.tb b{display:block;font-size:22px}.tb.on{background:#0002}
+.cd{background:var(--cd);border:2px solid var(--ln);border-radius:16px;padding:8px 10px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.cd .ic{font-size:30px}.cd .in{flex:1;font-size:13px;line-height:1.3}.cd .in b{font-size:15px}
+.bt{background:linear-gradient(#7ee05a,#3fb43a);color:#fff;font-weight:700;border-radius:14px;padding:7px 12px;box-shadow:0 3px 0 #277a24;font-size:13px;white-space:nowrap}
+.bt:disabled{background:#bbb;box-shadow:0 3px 0 #888;color:#eee}.bt.o{background:linear-gradient(#ffb84d,#ff7a1a);box-shadow:0 3px 0 #b8520b}
+.bar{height:9px;background:var(--ln);border-radius:6px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb84d,#ff7a1a)}
+.rp{position:absolute;border-radius:50%;background:#fff8;transform:scale(0);animation:r .5s forwards;pointer-events:none}@keyframes r{to{transform:scale(3);opacity:0}}
+#toast{position:absolute;top:96px;left:50%;transform:translateX(-50%);background:#000b;color:#fff;padding:6px 16px;border-radius:16px;z-index:9;opacity:0;transition:opacity .3s;font-size:14px;pointer-events:none;text-align:center}
+#sp{position:absolute;inset:0;background:linear-gradient(#ffd27a,#ff8a3d);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;transition:opacity .5s}
+#sp h1{font-size:34px;margin:8px;text-shadow:0 4px 0 #b8520b}#sp .e{font-size:90px;animation:pl 1s infinite alternate}
+h3{margin:4px 0 8px;font-size:16px}
+</style></head><body><div id="app">
+<div id="hud"><div class="pill" id="mo">฿0</div><div class="pill" id="ge">💎0</div><button class="ib" id="pf">🙂</button><button class="ib" id="mu">🎵</button></div>
+<div id="al"></div><div id="cw"><canvas id="c"></canvas></div><button id="bro" hidden>🧹</button>
+<div id="sheet"></div>
+<nav id="tabs"><button class="tb" data-t="up"><b>⬆️</b>อัพเกรด</button><button class="tb" data-t="team"><b>👥</b>ทีมงาน</button><button class="tb" data-t="q"><b>📜</b>เควส</button><button class="tb" data-t="me"><b>🙂</b>โปรไฟล์</button></nav>
+<div id="toast"></div>
+<div id="sp"><div class="e">🦐</div><h1>กุ้งแม่น้ำย่าง<br>Tycoon</h1><div>จากคนธรรมดา สู่เจ้าของร้านกุ้งย่าง</div><button class="bt o" style="margin-top:24px;font-size:20px;padding:12px 30px" id="go">▶ เริ่มเล่น</button></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),F=n=>n>=1e9?(n/1e9).toFixed(1)+'B':n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e4?(n/1e3).toFixed(1)+'K':Math.floor(n).toLocaleString('en-US');
+const KEY='kung_tycoon_v1',D={pond:{n:'บ่อกุ้ง',i:'🌊',b:50,g:1.42},grill:{n:'เตาย่าง',i:'🔥',b:80,g:1.42},counter:{n:'เคาน์เตอร์ขาย',i:'🏪',b:70,g:1.42},drink:{n:'ร้านน้ำ',i:'🥤',b:300,g:1.45}};
+const ST={fisher:{n:'คนตกกุ้ง',i:'🎣',b:150},griller:{n:'คนย่างกุ้ง',i:'🔥',b:200},cashier:{n:'แคชเชียร์',i:'💁',b:180},cleaner:{n:'แม่บ้าน',i:'🧹',b:120}};
+const MT=['ยืนตกกุ้งริมบ่อ','นั่งเรือพาย','ขับเรือหางยาว','เรือหว่านแหใหญ่','เรือประมงยักษ์'],mt=()=>MT[Math.min(4,(S.lv.pond-1)/3|0)];
+const R=[[0,'คนธรรมดา','🙂'],[300,'ชาวประมงมือใหม่','🎣'],[2e3,'พ่อค้ากุ้งริมบ่อ','🦐'],[15e3,'เถ้าแก่น้อย','🧑‍🍳'],[1e5,'เจ้าของร้านกุ้งย่าง','🏪'],[1e6,'เจ้าพ่อกุ้งแม่น้ำย่าง','👑']];
+const Q=[{k:'catch',t:'จับกุ้งให้ได้',b:30,r:2},{k:'sold',t:'ขายกุ้งย่าง (จาน)',b:20,r:3},{k:'earn',t:'เก็บเงินรวม (฿)',b:500,r:3},{k:'upg',t:'อัพเกรดสิ่งของ',b:3,r:4},{k:'hire',t:'จ้างพนักงาน',b:1,r:5},{k:'clean',t:'ทำความสะอาดร้าน',b:5,r:2}];
+const def=()=>({m:0,g:0,raw:0,gr:0,q:0,pile:0,trash:0,tot:0,sold:0,lv:{pond:1,grill:1,counter:1,drink:0},st:{fisher:{n:0,l:1},griller:{n:0,l:1},cashier:{n:0,l:1},cleaner:{n:0,l:1}},qp:{},qd:{},boost:0,t:Date.now(),rk:0,mu:1,sf:1});
+let S;try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)))}catch(e){S=def()}
+const save=()=>{S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const cost=(b,g,l)=>Math.round(b*Math.pow(g,l-1)),add=(k,v)=>S.qp[k]=(S.qp[k]||0)+v,bo=()=>S.boost>Date.now()?2:1;
+const prc=()=>Math.round((12*(1+.3*(S.lv.grill-1))*(1+.15*(S.lv.counter-1))+(S.lv.drink?8*(1+.35*(S.lv.drink-1)):0))*bo());
+const sr=r=>S.st[r].n*(1+.25*(S.st[r].l-1));
+const rates=()=>({f:sr('fisher')*.5*(1+.35*(S.lv.pond-1)),g:sr('griller')*.6*(1+.3*(S.lv.grill-1)),s:sr('cashier')*.5*(1+.2*(S.lv.counter-1)),c:sr('cleaner')*.12});
+const cap1=()=>50+30*S.lv.pond,cap2=()=>30+20*S.lv.grill,mq=()=>3+S.lv.counter;
+/* AUDIO */
+let AC,mg,sg,step=0;
+function nt(f,t,d,ty,v,dest){const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(dest);o.start(t);o.stop(t+d+.05)}
+const CH=[[0,4,7],[-3,0,4],[-7,-3,0],[-5,-1,2]],PT=[0,1,2,1,2,1,0,2];
+function mus(){if(AC.state!='running')AC.resume();const t=AC.currentTime+.05,ch=CH[(step>>3)%4],f=n=>261.63*Math.pow(2,n/12);
+if(step%8==0){ch.forEach(n=>nt(f(n-12),t,2.6,'sine',.3,mg))}
+let n=ch[PT[step%8]]+12+((step%16>7&&step%2)?12:0);if(step%3==2)n+=2*(step%2);nt(f(n),t,.55,'triangle',.22,mg);step++}
+function aInit(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();mg=AC.createGain();mg.gain.value=S.mu?.2:0;mg.connect(AC.destination);sg=AC.createGain();sg.gain.value=S.sf?.6:0;sg.connect(AC.destination);setInterval(mus,330)}catch(e){AC=0}}
+function seq(a,ty,d,gap,v){if(!AC)return;const t=AC.currentTime;a.forEach((f,i)=>nt(f,t+i*gap,d,ty,v,sg))}
+const SFX={tap:()=>seq([700,1000],'square',.08,.04,.1),catch:()=>seq([500,760],'sine',.15,.07,.3),grill:()=>seq([200,260,220],'sawtooth',.1,.05,.12),coin:()=>seq([1200,1700],'triangle',.12,.06,.25),upg:()=>seq([523,659,784,1047],'triangle',.2,.08,.3),err:()=>seq([180,140],'sawtooth',.15,.09,.15),claim:()=>seq([660,880,1100,1320,1760],'triangle',.25,.07,.3),clean:()=>seq([900,700,900],'sine',.1,.06,.2)};
+const sfx=n=>{try{SFX[n]()}catch(e){}};
+/* SIM */
+let arr=0,sv=0,col=0;
+function sell(live){S.q--;S.gr--;const p=prc();S.pile+=p;S.sold++;add('sold',1);S.trash=Math.min(10,S.trash+.08);if(live){fx(318,265,'+฿'+p,'#2a9d3f');sfx('coin')}}
+function collect(){if(S.pile<1)return;const p=Math.floor(S.pile);S.pile-=p;S.m+=p;S.tot+=p;add('earn',p);fx(318,250,'💰+'+F(p),'#e6a100');burst(318,285,'#ffd43b',12);sfx('coin')}
+function sim(dt,live){const r=rates();let c=Math.min(r.f*dt,cap1()-S.raw);if(c>0){S.raw+=c;add('catch',c)}
+let g=Math.min(r.g*dt,S.raw,cap2()-S.gr);if(g>0){S.raw-=g;S.gr+=g}
+arr+=dt;const iv=Math.max(.8,3/(1+.12*(S.lv.counter+S.lv.pond))*(1+S.trash*.3));if(arr>=iv){arr=0;if(S.q<mq())S.q++}
+sv+=r.s*dt;while(sv>=1&&S.q>0&&S.gr>=1){sv--;sell(live)}if(S.q<1||S.gr<1)sv=Math.min(sv,1);
+S.trash=Math.max(0,S.trash-r.c*dt);if(S.st.cashier.n>0){col+=dt;if(col>3){col=0;if(live)collect();else{S.m+=S.pile;S.tot+=S.pile;S.pile=0}}}}
+/* CANVAS */
+const cv=$('#c'),x=cv.getContext('2d'),W=360,H=520;let sc=1,ox=0,oy=0,DPR=1;
+function rs(){DPR=devicePixelRatio||1;const w=innerWidth,h=$('#cw').clientHeight;cv.width=w*DPR;cv.height=h*DPR;cv.style.width=w+'px';cv.style.height=h+'px';sc=Math.min(w/W,h/H);ox=(w-W*sc)/2;oy=(h-H*sc)/2+8}
+addEventListener('resize',rs);
+const rr=(a,b,w,h,r,f,s)=>{x.beginPath();x.roundRect(a,b,w,h,r);if(f){x.fillStyle=f;x.fill()}if(s){x.strokeStyle=s;x.lineWidth=2;x.stroke()}},el=(a,b,rx,ry,f)=>{x.beginPath();x.ellipse(a,b,rx,ry,0,0,7);x.fillStyle=f;x.fill()};
+const tx=(s,a,b,sz,c)=>{x.font='700 '+sz+'px Mali,sans-serif';x.textAlign='center';x.fillStyle=c||'#fff';x.strokeStyle='#0006';x.lineWidth=3;x.strokeText(s,a,b);x.fillText(s,a,b)};
+function ppl(a,b,col,hat,t,ph){const o=Math.sin(t*8+(ph||0))*1.2;el(a,b+9,7,3,'#0002');rr(a-5,b-6+o,10,13,4,col);el(a,b-10+o,5.5,5.5,'#f2c9a0');if(hat){x.fillStyle=hat;x.beginPath();x.arc(a,b-12+o,5.8,Math.PI,0);x.fill()}}
+let P=[],pu={},C=[],L=[],pl={x:262,y:300,tx:262,ty:300};const CL=['#ff6b6b','#4dabf7','#ffd43b','#b197fc','#63e6be','#ffa94d'];
+const fx=(a,b,s,c)=>P.push({x:a,y:b,vx:0,vy:-28,l:1.1,s,c}),burst=(a,b,c,n)=>{for(let i=0;i<n;i++){const an=Math.random()*6.28,v=30+Math.random()*50;P.push({x:a,y:b,vx:Math.cos(an)*v,vy:Math.sin(an)*v-30,l:.7,c,g:1})}};
+const slot=i=>({x:215+(i/9|0)*30,y:322+(i%9)*20});
+function draw(t,dt){x.setTransform(1,0,0,1,0,0);x.fillStyle='#8fd16a';x.fillRect(0,0,cv.width,cv.height);x.setTransform(DPR*sc,0,0,DPR*sc,DPR*ox,DPR*oy);
+rr(165,205,190,305,16,'#f3dfb8');[[20,100],[345,60],[25,500],[340,505]].forEach(([a,b])=>{rr(a-3,b,6,14,2,'#8a5a2b');el(a,b-6,16,16,'#3fae4a');el(a-5,b-10,8,8,'#5cc95e')});
+for(const k in pu){pu[k]=Math.max(0,pu[k]-dt*5)}
+const sq=(k,a,b,f)=>{const s=1+.1*(pu[k]||0);x.save();x.translate(a,b);x.scale(s,s);x.translate(-a,-b);f();x.restore()};
+/* pond */
+sq('pond',95,140,()=>{el(95,142,92,58,'#d9b37a');el(95,140,86,52,'#35b7e8');el(95,134,70,36,'#7fdcff88');
+for(let i=0;i<3;i++){x.strokeStyle='#fff9';x.lineWidth=1.5;x.beginPath();x.ellipse(50+i*38,148+(i%2)*14,6+(t*8+i*7)%12,3+((t*4+i*3)%6)/1.6,0,0,7);x.stroke()}
+const tr=Math.min(4,(S.lv.pond-1)/3|0);if(!tr){rr(35,172,62,12,3,'#a8683a');x.strokeStyle='#5a3a1a';x.lineWidth=2;x.beginPath();x.moveTo(80,172);x.lineTo(108,128);x.stroke();x.strokeStyle='#fff';x.lineWidth=1;x.beginPath();x.moveTo(108,128);x.lineTo(108,138+Math.sin(t*3)*2);x.stroke();el(108,140+Math.sin(t*3)*2,3,3,'#ff4040')}
+else{const bx=95+Math.sin(t*.8)*14,by=138+Math.cos(t*.6)*4,w=24+tr*8;if(tr==3){x.strokeStyle='#fffc';x.lineWidth=1.5;x.beginPath();x.ellipse(bx+w,by+8,14+6*Math.sin(t*2),9+3*Math.sin(t*2),0,0,7);x.stroke()}
+x.beginPath();x.moveTo(bx-w,by);x.lineTo(bx+w,by);x.lineTo(bx+w*.7,by+10+tr);x.lineTo(bx-w*.7,by+10+tr);x.closePath();x.fillStyle=['','#c98b4a','#e5533d','#2f7bd9','#f5f5f5'][tr];x.fill();
+if(tr>1){x.fillStyle='#5a3a1a';x.fillRect(bx-1,by-22,2,22);x.fillStyle='#ffd43b';x.fillRect(bx+1,by-22,10,6)}if(tr==4){rr(bx-8,by-16,22,16,3,'#4dabf7');rr(bx+16,by-22,5,12,1,'#555')}ppl(bx-w*.4,by-2,'#e5533d','#ffd43b',t)}});
+/* grill */
+sq('grill',275,125,()=>{rr(197,108,28,24,5,'#a8683a');for(let i=0;i<Math.min(6,S.raw/2+(S.raw>=1));i++)el(204+(i%3)*8,115+(i/3|0)*8,4,3,'#ff8566');tx('🦐'+Math.floor(S.raw),211,102,11);
+rr(232,95,88,58,10,'#4b4b55');rr(238,101,76,28,6,'#2a2a30');for(let i=0;i<5;i++){const h=5+4*Math.abs(Math.sin(t*9+i*2));el(246+i*15,125,4,h,'#ff9f1a');el(246+i*15,127,2,h*.6,'#ffd43b')}
+for(let i=0;i<Math.min(6,S.gr);i++){el(246+i*12,114+(i%2)*6,6,3,'#e8553d')}tx('🔥'+Math.floor(S.gr),276,90,11)});
+/* kiosk */
+rr(170,205,185,110,14,'#fbeed0','#e0c28f');for(let i=0;i<8;i++)rr(175+i*21,208,21,24,5,i%2?'#fff':'#ff5d5d');
+S.st.cashier.n>0&&0;for(let i=0;i<S.st.cashier.n;i++)ppl(205+i*26,250,'#3a86ff','#fff',t,i);
+sq('counter',255,275,()=>{rr(185,262,140,28,8,'#a8683a');rr(185,257,140,10,5,'#e0a468');rr(195,244,22,14,3,'#444');for(let i=0;i<Math.min(8,S.gr);i++)el(238+i*10,257,5,3,'#e8553d')});
+/* drink */
+sq('drink',65,258,()=>{if(S.lv.drink){rr(28,238,76,46,8,'#3aa0ff');for(let i=0;i<4;i++)rr(30+i*19,226,19,14,3,i%2?'#fff':'#ff9ec7');for(let i=0;i<Math.min(8,S.lv.drink);i++)rr(36+i*8,270-(i%2)*4,6,10,2,'#ff6b6b');tx('🥤 Lv'+S.lv.drink,66,298,11)}else{rr(32,245,66,34,8,'#fff8','#fff');tx('🥤 เปิดร้านน้ำ',65,267,11,'#4a2c12')}});
+/* pile */
+sq('pile',318,290,()=>{const n=S.pile>0?Math.min(24,1+Math.floor(S.pile/prc()/1.5)):0;for(let i=0;i<n;i++){const c=i%3,r=i/3|0;rr(300+c*13-r%2*4,300-r*5,16,7,2,'#4cd964','#2a9d3f')}if(S.pile>=1)tx('฿'+F(S.pile),318,282-Math.min(8,n/3)*5,12,'#ffe97a')});
+/* tables */
+[[55,395],[55,455],[125,425]].forEach(([a,b])=>{el(a,b+4,20,9,'#0002');el(a,b,18,8,'#e0a468');rr(a-3,b,6,12,2,'#a8683a');el(a-26,b+5,7,5,'#c98b4a');el(a+26,b+5,7,5,'#c98b4a')});
+/* litter */
+[[60,330],[130,350],[150,470],[100,490],[30,420],[145,320],[260,500],[300,470],[180,490],[330,410]].slice(0,Math.floor(S.trash)).forEach(([a,b],i)=>{x.fillStyle=i%2?'#8d8d8d':'#b8864b';x.beginPath();x.moveTo(a-5,b);x.lineTo(a,b-5);x.lineTo(a+6,b-1);x.lineTo(a+3,b+4);x.closePath();x.fill()});
+/* staff */
+for(let i=0;i<S.st.fisher.n;i++)ppl(45+i*22,192+(i%2)*8,'#2f9e44','#ffd43b',t,i);
+for(let i=0;i<S.st.griller.n;i++)ppl(240+i*20,170,'#e8553d','#fff',t,i);
+for(let i=0;i<S.st.cleaner.n;i++)ppl(70+170*(.5+.5*Math.sin(t*.3+i*2)),340+120*(.5+.5*Math.cos(t*.25+i)),'#be4bdb','#ff9ec7',t,i);
+/* customers */
+while(C.length<S.q)C.push({x:385,y:322,c:CL[Math.random()*6|0]});while(C.length>S.q){const c=C.shift();L.push({x:c.x,y:c.y,c:c.c,e:1})}
+C.forEach((c,i)=>{const s=slot(i);c.x+=(s.x-c.x)*Math.min(1,dt*3);c.y+=(s.y-c.y)*Math.min(1,dt*3);ppl(c.x,c.y,c.c,0,t,i);if(i==0&&S.gr<1)tx('🦐?',c.x,c.y-20,11)});
+L=L.filter(c=>c.x>-20);L.forEach(c=>{c.x-=dt*60;c.y+=dt*10;ppl(c.x,c.y,c.c,0,t);tx('😋',c.x,c.y-20,12)});
+/* player */
+pl.x+=(pl.tx-pl.x)*Math.min(1,dt*7);pl.y+=(pl.ty-pl.y)*Math.min(1,dt*7);ppl(pl.x,pl.y,'#ff3b3b','#ff3b3b',t*(Math.abs(pl.tx-pl.x)>2?1.5:.2));
+/* particles */
+P=P.filter(p=>(p.l-=dt)>0);P.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.g)p.vy+=140*dt;x.globalAlpha=Math.min(1,p.l*2);if(p.s)tx(p.s,p.x,p.y,15,p.c);else el(p.x,p.y,3,3,p.c);x.globalAlpha=1})}
+/* INPUT */
+const act=(k,a,b)=>{pl.tx=a;pl.ty=b;pu[k]=1};
+cv.addEventListener('pointerdown',e=>{pd=1;aInit();const r=cv.getBoundingClientRect(),a=(e.clientX-r.left-ox)/sc,b=(e.clientY-r.top-oy)/sc;
+if(((a-95)/92)**2+((b-140)/58)**2<1){act('pond',95,205);const n=1+Math.floor(S.lv.pond*.8),m=Math.min(n,cap1()-S.raw);if(m>0){S.raw+=m;add('catch',m);fx(95,130,'+'+m+' 🦐','#fff');burst(95,145,'#bff',8);sfx('catch')}else{sfx('err');toast('ตะกร้ากุ้งเต็มแล้ว!')}}
+else if(a>190&&a<325&&b>85&&b<160){act('grill',262,170);const m=Math.min(S.raw,1+Math.floor(S.lv.grill*.7),cap2()-S.gr);if(m>=1||S.raw>=1&&cap2()-S.gr>0){S.raw-=m;S.gr+=m;burst(276,115,'#ff9f1a',10);fx(276,90,'ย่าง! +'+Math.floor(m),'#ffb84d');sfx('grill')}else{sfx('err');toast(S.raw<1?'ไม่มีกุ้งดิบ ไปตกกุ้งก่อน!':'ที่วางกุ้งย่างเต็ม')}}
+else if(a>180&&a<335&&b>240&&b<300){act('counter',250,305);if(S.q>0&&S.gr>=1){const m=Math.min(S.q,Math.floor(S.gr),1+Math.floor(S.lv.counter*.5));for(let i=0;i<m;i++)sell(1)}else{sfx('err');toast(S.q<1?'ยังไม่มีลูกค้า':'ไม่มีกุ้งย่างให้ขาย!')}}
+else if(a>295&&b>255&&b<310)collect()&0||act('pile',318,315);
+else if(a>25&&a<105&&b>220&&b<300){pu.drink=1;sfx('tap');tab('up',1)}pd=0});
+let pd=0;
+function toast(s){const t=$('#toast');t.textContent=s;t.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.opacity=0,1800)}
+/* ACTIONS */
+function reward(l){const g=l==5?2:l==10?4:l==15?8:0;if(g){S.g+=g;toast('🎉 ถึงเลเวล '+l+' รับ '+g+' 💎')}}
+function up(k){const c=S.lv[k],n=k=='drink'&&!c?1500:cost(D[k].b,D[k].g,c);if(c>=15||S.m<n)return sfx('err');S.m-=n;S.lv[k]++;add('upg',1);reward(S.lv[k]);sfx('upg');burst(180,260,'#ffd43b',20);pu[k]=1;pane()}
+function hire(r){const s=S.st[r],n=cost(ST[r].b,1.6,s.n+1);if(s.n>=5||S.m<n)return sfx('err');S.m-=n;s.n++;add('hire',1);sfx('upg');burst(180,260,'#63e6be',16);pane()}
+function lvs(r){const s=S.st[r],n=cost(ST[r].b*2.5,1.55,s.l);if(s.l>=15||S.m<n||!s.n)return sfx('err');S.m-=n;s.l++;add('upg',1);reward(s.l);sfx('upg');pane()}
+const tg=q=>q.k=='hire'?q.b+(S.qd[q.k]||0):Math.ceil(q.b*Math.pow(2.2,S.qd[q.k]||0));
+function cl(k){const q=Q.find(z=>z.k==k),t=tg(q);if((S.qp[k]||0)<t)return sfx('err');S.qp[k]-=t;S.qd[k]=(S.qd[k]||0)+1;S.g+=q.r;sfx('claim');burst(180,200,'#a78bfa',20);toast('+'+q.r+' 💎');pane()}
+function bst(i){if(i==1){if(S.g<5)return sfx('err');S.g-=5;S.boost=Math.max(Date.now(),S.boost)+3e5}else{if(S.g<8)return sfx('err');S.g-=8;S.m+=prc()*150;S.tot+=prc()*150}sfx('claim');pane()}
+function clean(){if(S.trash<.5)return;S.trash=Math.max(0,S.trash-3);add('clean',1);sfx('clean');burst(110,400,'#fff',14);fx(110,390,'✨สะอาด','#fff')}
+function setOpt(k){S[k]=S[k]?0:1;if(AC){mg.gain.value=S.mu?.2:0;sg.gain.value=S.sf?.6:0}pane()}
+function reset(){if(confirm('ล้างข้อมูลแล้วเริ่มใหม่ทั้งหมด?')){S=def();save();location.reload()}}
+/* UI */
+let TB='up',open=0;
+function tab(t,force){if(TB==t&&open&&!force)open=0;else{TB=t;open=1}pane()}
+const bt=(f,c,l,o)=>`<button class="bt${o?' o':''}" data-c="${c}" onclick="${f}" ${S.m<c?'disabled':''}>${l}<br>฿${F(c)}</button>`;
+function pane(){const sh=$('#sheet');sh.classList.toggle('open',!!open);document.querySelectorAll('.tb').forEach(b=>b.classList.toggle('on',open&&b.dataset.t==TB));if(!open)return;let h='';
+if(TB=='up'){h='<h3>🏗️ อัพเกรดร้าน</h3>';for(const k in D){const l=S.lv[k],mx=l>=15,c=k=='drink'&&!l?1500:cost(D[k].b,D[k].g,l);
+const ds={pond:mt()+' • ตก '+(1+Math.floor(l*.8))+' ตัว/แตะ',grill:'ย่างได้ '+(1+Math.floor(l*.7))+' ตัว/แตะ • ราคา+30%',counter:'ลูกค้ามาไวขึ้น • ขาย '+(1+Math.floor(l*.5))+'/แตะ',drink:l?'+฿'+Math.round(8*(1+.35*(l-1)))+' ต่อลูกค้า':'ขายน้ำคู่กุ้งย่าง เพิ่มรายได้'}[k];
+h+=`<div class="cd"><div class="ic">${D[k].i}</div><div class="in"><b>${D[k].n}</b> Lv ${l}/15<br>${ds}<div class="bar"><i style="width:${l/15*100}%"></i></div></div>${mx?'<b>MAX</b>':bt(`up('${k}')`,c,l||k!='drink'?'อัพ':'เปิดร้าน')}</div>`}}
+else if(TB=='team'){h='<h3>👥 พนักงาน (สูงสุด 5 คน/ตำแหน่ง)</h3>';for(const k in ST){const s=S.st[k],hc=cost(ST[k].b,1.6,s.n+1),lc=cost(ST[k].b*2.5,1.55,s.l);
+h+=`<div class="cd"><div class="ic">${ST[k].i}</div><div class="in"><b>${ST[k].n}</b><br>${s.n}/5 คน • Lv ${s.l}/15<div class="bar"><i style="width:${s.l/15*100}%"></i></div></div><div style="display:grid;gap:4px">${s.n>=5?'<b>เต็ม</b>':bt(`hire('${k}')`,hc,'จ้าง')}${s.l>=15||!s.n?'':bt(`lvs('${k}')`,lc,'เลเวล',1)}</div></div>`}}
+else if(TB=='q'){h='<h3>📜 เควส รับเพชร</h3>';Q.forEach(q=>{const t=tg(q),p=Math.min(t,S.qp[q.k]||0);h+=`<div class="cd"><div class="in"><b>${q.t}</b> ${F(p)}/${F(t)}<div class="bar"><i style="width:${p/t*100}%"></i></div></div><button class="bt o" onclick="cl('${q.k}')" ${p<t?'disabled':''}>+${q.r}💎</button></div>`})}
+else{const k=R.findLast(z=>S.tot>=z[0]),i=R.indexOf(k),nx=R[i+1],pr=pbl();h=`<div class="cd"><div class="ic" style="font-size:44px">${k[2]}</div><div class="in"><b>${k[1]}</b><br>รายได้รวม ฿${F(S.tot)} • ขายแล้ว ${F(S.sold)} จาน${nx?`<div class="bar"><i style="width:${(S.tot-k[0])/(nx[0]-k[0])*100}%"></i></div>เป้าหมาย: ${nx[1]}`:''}</div></div>
+<h3>🚨 สถานะร้าน</h3><div class="cd"><div class="in">${pr.length?pr.join('<br>'):'✅ ร้านเรียบร้อยดี'}<br>🧹 ความสกปรก ${Math.floor(S.trash*10)}%</div><button class="bt o" onclick="clean()">ทำความสะอาด</button></div>
+<h3>💎 ร้านเพชร</h3><div class="cd"><div class="in"><b>รายได้ x2 (5 นาที)</b>${bo()>1?' ⏱'+Math.ceil((S.boost-Date.now())/1e3)+'s':''}</div><button class="bt o" onclick="bst(1)">5💎</button></div><div class="cd"><div class="in"><b>เงินก้อนใหญ่</b> ฿${F(prc()*150)}</div><button class="bt o" onclick="bst(2)">8💎</button></div>
+<h3>⚙️ ตั้งค่า</h3><div class="cd"><button class="bt" onclick="setOpt('mu')">🎵 เพลง ${S.mu?'เปิด':'ปิด'}</button><button class="bt" onclick="setOpt('sf')">🔊 เสียง ${S.sf?'เปิด':'ปิด'}</button><button class="bt o" onclick="reset()">รีเซ็ต</button></div>`}
+sh.innerHTML=h}
+function pbl(){const p=[];if(S.raw<1&&!S.st.fisher.n)p.push('🦐 ไม่มีกุ้งดิบ แตะบ่อเพื่อตกกุ้ง');if(S.raw>=1&&S.gr<1)p.push('🔥 ไม่มีกุ้งย่าง แตะเตา');if(S.gr<1&&S.q>0)p.push('😟 ลูกค้ารอกุ้งย่างอยู่');if(S.trash>=3)p.push('🗑️ ร้านสกปรก! ลูกค้าลดลง ต้องทำความสะอาด');if(S.pile>=100)p.push('💰 มีเงินกองรอเก็บ');if(S.q>=mq())p.push('⏳ คิวเต็ม อัพเกรดเคาน์เตอร์');if(S.raw>=cap1()-1)p.push('🧺 ตะกร้ากุ้งเต็ม');return p}
+document.querySelectorAll('.tb').forEach(b=>b.onclick=()=>tab(b.dataset.t));$('#pf').onclick=()=>tab('me',1);$('#mu').onclick=()=>setOpt('mu');$('#bro').onclick=clean;
+addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b){aInit();sfx('tap');const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rp';s.style.cssText=`width:30px;height:30px;left:${e.clientX-r.left-15}px;top:${e.clientY-r.top-15}px`;b.appendChild(s);setTimeout(()=>s.remove(),500)}});
+addEventListener('pointerup',()=>pd=0);
+$('#go').onclick=()=>{aInit();$('#sp').style.opacity=0;setTimeout(()=>$('#sp').remove(),500)};
+function hudu(){$('#mo').textContent='฿ '+F(S.m)+(bo()>1?'  ⚡x2':'');$('#ge').textContent='💎 '+F(S.g);$('#mu').textContent=S.mu?'🎵':'🔇';
+const k=R.findLast(z=>S.tot>=z[0]);if(R.indexOf(k)>S.rk){S.rk=R.indexOf(k);toast('🏅 ตำแหน่งใหม่: '+k[1]);S.g+=3;sfx('claim')}$('#pf').textContent=k[2];
+const p=pbl(),a=$('#al');a.style.display=p.length?'block':'none';a.textContent=p[0]||'';$('#bro').hidden=S.trash<2;
+document.querySelectorAll('[data-c]').forEach(b=>b.disabled=S.m<+b.dataset.c);if(open&&(TB=='q'||TB=='me')&&!pd)pane()}
+/* BOOT */
+rs();const off=Math.min((Date.now()-S.t)/1e3,7200);if(off>30){const m0=S.m+S.pile;for(let i=0;i<off/2;i++)sim(2,0);if(S.m+S.pile-m0>=1)setTimeout(()=>toast('ขณะไม่อยู่ ได้เงิน ฿'+F(S.m+S.pile-m0)),600)}
+let lt=performance.now(),hc=0;
+function loop(n){const dt=Math.min(.1,(n-lt)/1e3);lt=n;sim(dt,1);draw(n/1e3,dt);if((hc+=dt)>.3){hc=0;hudu()}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);setInterval(save,5e3);addEventListener('visibilitychange',save);addEventListener('beforeunload',save);hudu();pane();
+</script></body></html>
